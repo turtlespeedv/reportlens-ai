@@ -160,6 +160,7 @@ with st.sidebar:
     st.caption('Permanent report indexes survive restarts. Uploaded files and chats are private to this session and disappear when the session ends.')
 
 st.title('📊 ReportLens AI')
+st.caption('Made by Jiya Tiwari')
 st.caption('Turn complex business reports and CSV data into traceable answers.')
 st.caption('Ask for **TCS annual revenues**, **Infosys FY 2025-26 revenue**, or **compare TCS and Infosys**. When multiple companies are available, select one in the sidebar or mention its name.')
 
