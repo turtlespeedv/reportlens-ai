@@ -25,7 +25,47 @@ from src.fast_rag import (
     store_document, delete_document, generate_answer,
 )
 
-st.set_page_config(page_title='ReportLens AI', page_icon='📊', layout='wide')
+st.set_page_config(page_title='Ragger', page_icon='✦', layout='wide')
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --ragger-ink: #172033;
+    --ragger-muted: #68738a;
+    --ragger-purple: #6c4bf4;
+    --ragger-purple-dark: #4d32c7;
+    --ragger-cyan: #43d9cf;
+    --ragger-surface: #ffffff;
+    --ragger-border: #e7e9f2;
+}
+
+html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif !important; color: var(--ragger-ink); }
+[data-testid="stAppViewContainer"] { background: #f7f8fc; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] { background: #171b2e; border-right: 0; }
+[data-testid="stSidebar"] * { color: #eef0ff; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #b9bfd8; }
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] { background: #222742; border: 1px dashed #596080; }
+[data-testid="stSidebar"] .stButton > button { background: #2a3152; color: #fff; border: 1px solid #485277; }
+[data-testid="stSidebar"] .stButton > button:hover { border-color: var(--ragger-cyan); color: var(--ragger-cyan); }
+[data-testid="stSidebar"] [data-testid="stRadio"] label p { color: #d9ddf2; }
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div { background: #222742; border-color: #485277; }
+.ragger-brand { padding: 0.35rem 0 1.25rem; }
+.ragger-mark { display: inline-flex; width: 2.4rem; height: 2.4rem; align-items: center; justify-content: center; border-radius: 0.8rem; background: linear-gradient(135deg, var(--ragger-cyan), var(--ragger-purple)); color: #fff; font-size: 1.35rem; font-weight: 700; box-shadow: 0 8px 24px rgba(67, 217, 207, .18); }
+.ragger-wordmark { margin-left: .65rem; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; vertical-align: middle; }
+.hero { padding: 2.2rem 2.35rem 2rem; margin: .5rem 0 1.3rem; border-radius: 1.5rem; background: radial-gradient(circle at 90% 0%, rgba(67,217,207,.28), transparent 31%), linear-gradient(135deg, #1d2542 0%, #352579 58%, #6744ee 100%); color: #fff; box-shadow: 0 18px 45px rgba(42, 35, 103, .18); }
+.hero h1 { margin: 0; color: #fff !important; font-size: clamp(2.5rem, 5vw, 4.7rem); letter-spacing: -.07em; line-height: .98; }
+.hero p { max-width: 660px; margin: 1rem 0 0; color: #dce1ff; font-size: 1.05rem; line-height: 1.6; }
+.hero-kicker { margin-bottom: .8rem; color: var(--ragger-cyan); font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.hero-chip { display: inline-block; margin-top: 1.4rem; padding: .42rem .75rem; border: 1px solid rgba(255,255,255,.25); border-radius: 99px; color: #fff; font-size: .78rem; }
+.section-label { margin: 1.35rem 0 .55rem; color: var(--ragger-purple-dark); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+[data-testid="stChatMessage"] { border: 1px solid var(--ragger-border); border-radius: 1rem; background: var(--ragger-surface); box-shadow: 0 5px 18px rgba(29, 37, 66, .04); }
+[data-testid="stChatInput"] { background: #fff; border: 1px solid #d9dced; border-radius: 1rem; box-shadow: 0 10px 28px rgba(29, 37, 66, .09); }
+.stAlert { border-radius: .9rem; }
+</style>
+""", unsafe_allow_html=True)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(levelname)s | %(message)s')
 log = logging.getLogger('reportlens')
 
@@ -72,8 +112,9 @@ if reference_exists:
 uploaded_docs = list_documents(st.session_state.private_index)
 
 with st.sidebar:
-    st.header('Documents')
-    st.subheader(f'Permanent reports ({len(reference_docs)}/4)')
+    st.markdown('<div class="ragger-brand"><span class="ragger-mark">✦</span><span class="ragger-wordmark">Ragger</span></div>', unsafe_allow_html=True)
+    st.caption('Evidence-first answers from your documents')
+    st.subheader(f'Library · {len(reference_docs)}/4 reports')
     if reference_docs:
         with st.expander('See permanent annual reports', expanded=False):
             for item in reference_docs:
@@ -83,13 +124,13 @@ with st.sidebar:
         st.code('python -m scripts.build_permanent', language='powershell')
 
     st.divider()
-    st.subheader(f'Private uploads ({len(uploaded_docs)}/{MAX_UPLOADS})')
+    st.subheader(f'Your uploads · {len(uploaded_docs)}/{MAX_UPLOADS}')
     uploads = st.file_uploader(
-        'Upload PDF or CSV files', type=['pdf', 'csv'],
+        'Drop a PDF or CSV', type=['pdf', 'csv'],
         accept_multiple_files=True,
         help='Up to 5 session files; PDFs ≤20 MiB and ≤500 pages; CSVs ≤10 MiB; 50 MiB total.',
     )
-    if st.button('Index selected uploads', disabled=not uploads, use_container_width=True):
+    if st.button('✦ Add to Ragger', disabled=not uploads, use_container_width=True):
         plan = plan_session_uploads(uploads, uploaded_docs)
         st.session_state.upload_errors = list(plan.errors)
         if plan.duplicates:
@@ -139,15 +180,16 @@ with st.sidebar:
             clear_conversation(st.session_state)
             st.rerun()
 
-    if uploaded_docs and st.button('Clear private uploads', use_container_width=True):
+    if uploaded_docs and st.button('Clear uploads', use_container_width=True):
         clear_private_uploads(st.session_state)
         st.rerun()
 
-    if st.button('New chat', use_container_width=True):
+    if st.button('Start fresh chat', use_container_width=True):
         clear_conversation(st.session_state)
         st.rerun()
 
     st.divider()
+    st.caption('SEARCH SCOPE')
     scope = st.radio('Search in', ['All available documents', 'Permanent reports only', 'My uploads only'], index=0)
     groups = catalog(reference_docs, uploaded_docs,
                      include_permanent=scope != 'My uploads only',
@@ -155,22 +197,27 @@ with st.sidebar:
     options = [AUTO] + list(groups)
     if len(groups) > 1:
         options.append(COMPARE)
-    company_selection = st.selectbox('Company / file', options=options,
+    company_selection = st.selectbox('Focus company / file', options=options,
                                     help='In Auto mode, an unnamed company question asks for clarification rather than mixing reports.')
-    st.caption('Permanent report indexes survive restarts. Uploaded files and chats are private to this session and disappear when the session ends.')
+    st.caption('The reference library persists. Your uploads and chats stay private to this session.')
 
-st.title('📊 ReportLens AI')
-st.caption('Made by Jiya Tiwari')
-st.caption('Turn complex business reports and CSV data into traceable answers.')
-st.caption('Ask for **TCS annual revenues**, **Infosys FY 2025-26 revenue**, or **compare TCS and Infosys**. When multiple companies are available, select one in the sidebar or mention its name.')
+st.markdown("""
+<section class="hero">
+    <div class="hero-kicker">Document intelligence · grounded in evidence</div>
+    <h1>Ragger</h1>
+    <p>Ask sharper questions. Get answers that show their work. Ragger searches your reports and CSVs, keeps conversations on track, and brings every claim back to a source.</p>
+    <span class="hero-chip">✦ Made by Jiya Tiwari</span>
+</section>
+""", unsafe_allow_html=True)
+st.markdown('<div class="section-label">Workspace status</div>', unsafe_allow_html=True)
 
 active_permanent = reference_exists and bool(reference_docs) and scope != 'My uploads only'
 active_private = bool(uploaded_docs) and scope != 'Permanent reports only'
 ready = active_permanent or active_private
 if ready:
-    st.success(f"Ready: {len(reference_docs) if active_permanent else 0} permanent report(s) + {len(uploaded_docs) if active_private else 0} private upload(s).")
+    st.success(f"Ragger is ready · {len(reference_docs) if active_permanent else 0} library report(s) + {len(uploaded_docs) if active_private else 0} private upload(s).")
 else:
-    st.info('Index the four permanent reports or upload a PDF/CSV to start chatting.')
+    st.info('Add a PDF or CSV, or index the permanent library, to start chatting with Ragger.')
 
 if not get_api_key():
     st.warning('Add GROQ_API_KEY to your .env file or Streamlit Secrets to enable answers.')
@@ -184,7 +231,7 @@ for msg in st.session_state.messages:
                     st.markdown(f"**[{s['id']}] {s['filename']} — {s['location']}**")
                     st.caption(s['excerpt'])
 
-question = st.chat_input('Ask about your reports or CSVs...', disabled=not ready)
+question = st.chat_input('Ask Ragger about your reports or CSVs...', disabled=not ready)
 if question and question.strip():
     st.session_state.messages.append({'role':'user', 'content':question.strip(), 'sources':[]})
     st.session_state.pending_question = question.strip()
