@@ -56,6 +56,7 @@ h1, h2, h3 { font-family: 'Space Grotesk', sans-serif !important; color: var(--r
 .ragger-mark { display: inline-flex; width: 2.4rem; height: 2.4rem; align-items: center; justify-content: center; border-radius: 0.8rem; background: linear-gradient(135deg, var(--ragger-cyan), var(--ragger-purple)); color: #fff; font-size: 1.35rem; font-weight: 700; box-shadow: 0 8px 24px rgba(67, 217, 207, .18); }
 .ragger-wordmark { margin-left: .65rem; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; vertical-align: middle; }
 .hero { padding: 2.2rem 2.35rem 2rem; margin: .5rem 0 1.3rem; border-radius: 1.5rem; background: radial-gradient(circle at 90% 0%, rgba(67,217,207,.28), transparent 31%), linear-gradient(135deg, #1d2542 0%, #352579 58%, #6744ee 100%); color: #fff; box-shadow: 0 18px 45px rgba(42, 35, 103, .18); }
+.hero-author { margin-bottom: 1.35rem; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: .01em; }
 .hero h1 { margin: 0; color: #fff !important; font-size: clamp(2.5rem, 5vw, 4.7rem); letter-spacing: -.07em; line-height: .98; }
 .hero p { max-width: 660px; margin: 1rem 0 0; color: #dce1ff; font-size: 1.05rem; line-height: 1.6; }
 .hero-kicker { margin-bottom: .8rem; color: var(--ragger-cyan); font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
@@ -203,10 +204,10 @@ with st.sidebar:
 
 st.markdown("""
 <section class="hero">
+    <div class="hero-author">Made by Jiya Tiwari</div>
     <div class="hero-kicker">Document intelligence · grounded in evidence</div>
     <h1>Ragger</h1>
     <p>Ask sharper questions. Get answers that show their work. Ragger searches your reports and CSVs, keeps conversations on track, and brings every claim back to a source.</p>
-    <span class="hero-chip">✦ Made by Jiya Tiwari</span>
 </section>
 """, unsafe_allow_html=True)
 st.markdown('<div class="section-label">Workspace status</div>', unsafe_allow_html=True)
